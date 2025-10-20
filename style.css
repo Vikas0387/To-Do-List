@@ -1,0 +1,228 @@
+:root {
+    --primary-color: #00abf0;
+    --secondary-color: #09001d;
+    --text-color: #fff;
+    --neutral-light: rgba(255, 255, 255, 0.2);
+    --neutral-dark: rgba(255, 255, 255, 0.1);
+    --complete-color: #00a63d;
+    --delete-color: #a60045;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding-top: 5vh;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+
+.main-container {
+    width: 100%;
+    max-width: 550px;
+}
+
+.ta-container {
+    background: transparent;
+    padding: 30px;
+    border: 2px solid var(--primary-color);
+    border-radius: 1rem;
+    box-shadow: 0 0 20px rgba(0, 171, 240, 0.5);
+}
+
+/* Header */
+.heading h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 2rem;
+    background: linear-gradient(45deg, transparent, var(--primary-color), transparent);
+    padding: 5px 20px;
+    border-radius: 6px;
+}
+
+/* Input Section */
+.input-wrapper {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 2rem;
+}
+
+#todo-input {
+    flex-grow: 1; 
+    background: var(--neutral-dark);
+    border: 2px solid var(--neutral-light);
+    border-radius: 6px;
+    padding: 12px 15px;
+    font-size: 1rem;
+    color: var(--text-color);
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+#todo-input::placeholder {
+    color: var(--neutral-light);
+}
+
+#todo-input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 10px rgba(0, 171, 240, 0.5);
+}
+
+#submit {
+    padding: 12px 25px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-color);
+    background-color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+    white-space: nowrap; 
+}
+
+#submit:hover {
+    background-color: var(--text-color);
+    color: var(--primary-color);
+}
+
+/* Todo List Items */
+.todo-lists {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-height: 40vh; 
+    overflow-y: auto; 
+    padding-right: 10px; 
+}
+
+.todo-lists::-webkit-scrollbar {
+    width: 8px;
+}
+
+.todo-lists::-webkit-scrollbar-track {
+    background: var(--neutral-dark);
+    border-radius: 4px;
+}
+
+.todo-lists::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 4px;
+}
+
+.todo-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--neutral-dark);
+    padding: 10px 15px;
+    border-radius: 6px;
+    border: 2px solid transparent;
+    transition: border-color 0.3s;
+}
+
+.todo-item:hover {
+    border-color: var(--neutral-light);
+}
+
+.todo-item .text {
+    flex-grow: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-color);
+    font-size: 1rem;
+    padding: 5px 0;
+    margin-right: 10px;
+    width: 100%; 
+}
+
+.todo-item .text:not([readonly]) {
+    border-bottom: 2px solid var(--primary-color);
+    color: var(--primary-color);
+}
+
+.action-items {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.action-items i {
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: color 0.3s, transform 0.3s;
+}
+
+.action-items i:hover {
+    transform: scale(1.2);
+}
+
+.action-items .fa-check {
+    color: var(--neutral-light);
+}
+.action-items .fa-check:hover {
+    color: var(--complete-color);
+}
+
+.action-items .fa-pen-to-square {
+    color: var(--neutral-light);
+}
+.action-items .fa-pen-to-square:hover {
+    color: var(--primary-color);
+}
+
+.action-items .fa-trash {
+    color: var(--neutral-light);
+}
+.action-items .fa-trash:hover {
+    color: var(--delete-color);
+}
+
+.todo-item.completed .text {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+.todo-item.completed .fa-check {
+    color: var(--complete-color);
+}
+
+@media (max-width: 500px) {
+    body {
+        padding-top: 3vh;
+    }
+    
+    .heading h1 {
+        font-size: 2rem;
+    }
+
+    .ta-container {
+        padding: 20px;
+    }
+
+    #todo-input, #submit {
+        padding: 10px 15px;
+        font-size: 0.9rem;
+    }
+
+    .action-items {
+        gap: 15px;
+    }
+
+    .action-items i {
+        font-size: 1rem;
+    }
+}
